@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="stylesheet" href="ecommerce.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crest Shop</title>
+</head>
+<body>
+
+<script type="module" src="https://unpkg.com/ionicons@7/dist/ionicons/ionicons.esm.js"></script>
+<script nomodule src="https://unpkg.com/ionicons@7/dist/ionicons/ionicons.js"></script>
+
+<header>
+  <nav>
+    <img src="crest-logo.jpeg" alt="Crest Logo" class="nav-logo">
+    <div class="nav-links">
+      <a href="home.html">Home</a>
+      <a href="shop.html">Shop</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="cart.html" class="cart-link">🛒 Cart</a>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="home.html">Home</a>
+    <a href="shop.html">Shop</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+    <a href="cart.html">🛒 Cart</a>
+  </div>
+</header>
+
+<!-- SEARCH -->
+<div class="search-wrapper">
+  <div class="search-box">
+    <input type="text" id="search" placeholder="Search products, collections, categories..." autocomplete="off">
+    <button class="btn" onclick="doSearch()">
+      <ion-icon name="search-outline"></ion-icon>
+    </button>
+  </div>
+  <div class="search-suggestions" id="suggestions"></div>
+</div>
+
+<!-- FILTERS -->
+<div class="filter-bar">
+  <label>Filter:</label>
+  <select class="filter-select" id="filterCategory" onchange="applyFilters()">
+    <option value="">All Categories</option>
+    <option value="polo">Polo</option>
+    <option value="tshirt">T-Shirts</option>
+    <option value="hoodie">Hoodies</option>
+    <option value="pants">Pants</option>
+    <option value="shorts">Shorts</option>
+    <option value="sleeveless">Sleeveless</option>
+    <option value="jacket">Jackets</option>
+    <option value="cap">Caps</option>
+    <option value="two-piece">Two-piece</option>
+  </select>
+  <select class="filter-select" id="filterPrice" onchange="applyFilters()">
+    <option value="">All Prices</option>
+    <option value="0-50">Under ₦50</option>
+    <option value="50-100">₦50 – ₦100</option>
+    <option value="100-999">Over ₦100</option>
+  </select>
+</div>
+
+<!-- CATEGORIES -->
+<section class="categories-section reveal">
+  <h2>Categories</h2>
+  <div class="categories">
+    <div class="category" onclick="filterByCategory('polo')"><img src="polo.jpeg" alt="Polo"><h3>Polo →</h3></div>
+    <div class="category" onclick="filterByCategory('sleeveless')"><img src="my-brother's-keeper.jpeg" alt="Sleeveless"><h3>Sleeveless Tops →</h3></div>
+    <div class="category" onclick="filterByCategory('tshirt')"><img src="beautiful-mistakes2.jpeg" alt="T-Shirts"><h3>T-Shirts →</h3></div>
+    <div class="category" onclick="filterByCategory('pants')"><img src="pants.jpeg" alt="Pants"><h3>Pants →</h3></div>
+    <div class="category" onclick="filterByCategory('shorts')"><img src="shorts.jpeg" alt="Shorts"><h3>Shorts →</h3></div>
+    <div class="category" onclick="filterByCategory('two-piece')"><img src="two-piece.jpeg" alt="Two-piece"><h3>Two-piece →</h3></div>
+    <div class="category" onclick="filterByCategory('hoodie')"><img src="hoodie.jpeg" alt="Hoodies"><h3>Hoodies →</h3></div>
+    <div class="category" onclick="filterByCategory('cap')"><img src="cap.jpeg" alt="Caps"><h3>Caps →</h3></div>
+    <div class="category" onclick="filterByCategory('jersey')"><img src="jersey.jpeg" alt="Jersey"><h3>Jersey →</h3></div>
+  </div>
+</section>
+
+<!-- COLLECTIONS -->
+<section class="collections-section reveal">
+  <h2>CREST Collections</h2>
+  <div class="collections" id="collectionsGrid">
+    <!-- Rendered by JS -->
+  </div>
+</section>
+
+<!-- ALL PRODUCTS -->
+<section class="section reveal">
+  <h2>All Products</h2>
+  <div class="products" id="productsGrid">
+    <!-- Rendered by JS -->
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 CREST. All rights reserved.</p>
+</footer>
+
+<!-- PRODUCT MODAL -->
+<div class="product-modal-overlay" id="productModal">
+  <div class="product-modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-images">
+      <img class="modal-main-img" id="modalImg" src="" alt="">
+    </div>
+    <div class="modal-details">
+      <h2 id="modalName"></h2>
+      <div class="modal-price" id="modalPrice"></div>
+      <p class="modal-desc" id="modalDesc"></p>
+      <div class="modal-label">Select Size</div>
+      <div class="size-options">
+        <button class="size-btn" onclick="selectSize(this)">M</button>
+        <button class="size-btn" onclick="selectSize(this)">L</button>
+        <button class="size-btn" onclick="selectSize(this)">XL</button>
+        <button class="size-btn" onclick="selectSize(this)">XXL</button>
+      </div>
+      <div class="modal-label">Select Color</div>
+      <div class="color-options">
+        <div class="color-swatch" style="background:#111;" onclick="selectColor(this)" title="Black"></div>
+        <div class="color-swatch" style="background:#fff;border:2px solid #ccc;" onclick="selectColor(this)" title="White"></div>
+        <div class="color-swatch" style="background:rgb(228,190,22);" onclick="selectColor(this)" title="Gold"></div>
+        <div class="color-swatch" style="background:#555;" onclick="selectColor(this)" title="Gray"></div>
+        <div class="color-swatch" style="background:#8B4513;" onclick="selectColor(this)" title="Brown"></div>
+      </div>
+      <button class="modal-add-btn" onclick="addFromModal()">Add to Cart</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ---- DATA ----
+  const allProducts = [
+    { name: 'Beautiful Mistakes Knit T-Shirt', img: 'beautiful-mistakes2.jpeg', price: 100, category: 'tshirt', desc: 'A bold statement piece from the Beautiful Mistakes collection.' },
+    { name: 'Beautiful Mistakes II', img: 'beautiful-mistakes.jpeg', price: 100, category: 'tshirt', desc: 'Second edition of the iconic Beautiful Mistakes tee.' },
+    { name: 'The Hero CREST Polo', img: 'the-hero-polo.jpeg', price: 59, category: 'polo', desc: 'Confidence in every thread. The Hero Polo is built for the bold.' },
+    { name: 'FWL Polo Collection', img: 'fwl-polo.jpeg', price: 70, category: 'polo', desc: 'Fear Will Lose — a polo that speaks for itself.' },
+    { name: 'De-Vine Polo', img: 'de-vine.jpeg', price: 65, category: 'polo', desc: 'Crest De-Vine Polo Collection. Elegance redefined.' },
+    { name: "Brother's Keeper Sleeveless", img: "my-brother's-keeper.jpeg", price: 100, category: 'sleeveless', desc: 'CREST X HAMBA collab. Limited edition.' },
+    { name: "Brother's Keeper II", img: "my-brother's-keeper2.jpeg", price: 100, category: 'sleeveless', desc: 'Second wave of the Brother\'s Keeper drop.' },
+    { name: 'Never Ending Tee', img: 'never-ending-tee01.jpeg', price: 49, category: 'tshirt', desc: 'The style that never ends.' },
+    { name: 'Never Ending Tee (Alt)', img: 'never-ending-tee.jpeg', price: 49, category: 'tshirt', desc: 'Alt colourway of the Never Ending Tee.' },
+    { name: 'CREST Tank Top', img: 'crest-tank-top.jpeg', price: 29, category: 'sleeveless', desc: 'Minimal and clean. Perfect for warm days.' },
+    { name: 'CREST Hoodie', img: 'hoodie.jpeg', price: 59, category: 'hoodie', desc: 'Heavyweight comfort with the CREST signature finish.' },
+    { name: 'CREST Cropped Hoodie', img: 'cropped-hoodie.jpeg', price: 55, category: 'hoodie', desc: 'Cropped cut, full style.' },
+    { name: 'CREST Zip Up Jacket', img: 'zip-up-jacket.jpeg', price: 35, category: 'jacket', desc: 'Layer up in style.' },
+    { name: 'CREST Shorts', img: 'shorts.jpeg', price: 49, category: 'shorts', desc: 'Premium shorts for every occasion.' },
+    { name: 'CREST Pants', img: 'pants.jpeg', price: 60, category: 'pants', desc: 'Tailored comfort, daily luxury.' },
+    { name: 'CREST Two-Piece', img: 'two-piece.jpeg', price: 120, category: 'two-piece', desc: 'A complete look in one drop.' },
+    { name: 'CREST Face Cap', img: 'facecap.jpeg', price: 25, category: 'cap', desc: 'Crown your look with the CREST cap.' },
+    { name: 'CREST Cap', img: 'cap.jpeg', price: 22, category: 'cap', desc: 'Classic CREST cap.' },
+    { name: 'CREST Jersey', img: 'jersey.jpeg', price: 65, category: 'jersey', desc: 'Sport meets street in the CREST Jersey.' },
+    { name: 'CREST Ankara Collection', img: 'ankara.jpeg', price: 80, category: 'tshirt', desc: 'African heritage meets modern luxury.' },
+    { name: 'CREST Couture', img: 'couture.jpeg', price: 120, category: 'tshirt', desc: 'Exclusive couture. Limited quantity.' },
+    { name: 'CREST Closet Pick', img: 'crest-closet.jpeg', price: 75, category: 'tshirt', desc: 'A curated CREST closet essential.' },
+  ];
+
+  const collections = [
+    { name: 'Beautiful Mistakes Knit T-Shirt', img: 'beautiful-mistakes2.jpeg', desc: 'Limited edition knit collection' },
+    { name: 'Never Ending Crest Collection', img: 'never-ending-tee01.jpeg', desc: 'Timeless drops, always available' },
+    { name: '"We Are Gods" Polo Collection', img: 'crest.jpeg', desc: 'For those who walk with purpose' },
+    { name: 'Crest De-Vine Polo Collection', img: 'de-vine.jpeg', desc: 'Elevated polo silhouettes' },
+    { name: 'Crest "Fear Will Lose" Polo', img: 'fwl-polo.jpeg', desc: 'Bold. Fearless. Iconic.' },
+    { name: 'Crest Membership Club', img: 'polo.jpeg', desc: 'Exclusive member drops' },
+    { name: 'Crest Africa Print Collection', img: 'ankara.jpeg', desc: 'Heritage reimagined' },
+    { name: '"Love of God" Polo Collection', img: 'the-hero-polo.jpeg', desc: 'Faith meets fashion' },
+    { name: '"Love of God" Crest Hoodies', img: 'crest-hoodie.jpeg', desc: 'Warmth with intention' },
+  ];
+
+  // ---- RENDER COLLECTIONS ----
+  function renderCollections() {
+    const grid = document.getElementById('collectionsGrid');
+    grid.innerHTML = collections.map(c => `
+      <div class="collection-card reveal">
+        <img src="${c.img}" alt="${c.name}">
+        <div class="coll-info">
+          <h3>${c.name}</h3>
+          <p>${c.desc}</p>
+        </div>
+      </div>
+    `).join('');
+    observeReveals();
+  }
+
+  // ---- RENDER PRODUCTS ----
+  let filteredProducts = [...allProducts];
+
+  function renderProducts(list) {
+    const grid = document.getElementById('productsGrid');
+    if (!list.length) {
+      grid.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:#888;padding:40px;">No products found.</p>';
+      return;
+    }
+    grid.innerHTML = list.map(p => `
+      <div class="product reveal" onclick="openModal('${p.name.replace(/'/g,"\\'")}','${p.img}','₦${p.price}','${p.desc.replace(/'/g,"\\'")}')">
+        <img src="${p.img}" alt="${p.name}">
+        <div class="product-info">
+          <h3>${p.name}</h3>
+          <p class="price">₦${p.price}</p>
+          <button onclick="event.stopPropagation(); addToCart('${p.name.replace(/'/g,"\\'")}', ${p.price})">Add to Cart</button>
+        </div>
+      </div>
+    `).join('');
+    observeReveals();
+  }
+
+  function applyFilters() {
+    const cat = document.getElementById('filterCategory').value;
+    const price = document.getElementById('filterPrice').value;
+    let list = [...allProducts];
+    if (cat) list = list.filter(p => p.category === cat);
+    if (price) {
+      const [min, max] = price.split('-').map(Number);
+      list = list.filter(p => p.price >= min && p.price <= max);
+    }
+    filteredProducts = list;
+    renderProducts(filteredProducts);
+  }
+
+  function filterByCategory(cat) {
+    document.getElementById('filterCategory').value = cat;
+    applyFilters();
+    document.getElementById('productsGrid').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  // ---- SEARCH ----
+  const searchInput = document.getElementById('search');
+  const suggestionsBox = document.getElementById('suggestions');
+
+  searchInput.addEventListener('input', () => {
+    const q = searchInput.value.toLowerCase().trim();
+    if (!q) { suggestionsBox.classList.remove('open'); return; }
+    const matches = allProducts.filter(p =>
+      p.name.toLowerCase().includes(q) ||
+      p.category.toLowerCase().includes(q) ||
+      collections.some(c => c.name.toLowerCase().includes(q))
+    ).slice(0, 6);
+    if (!matches.length) { suggestionsBox.classList.remove('open'); return; }
+    suggestionsBox.innerHTML = matches.map(p => `
+      <div class="suggestion-item" onclick="selectSuggestion('${p.name.replace(/'/g,"\\'")}')">
+        ${p.name} <span style="color:#aaa;font-size:12px;margin-left:6px;">₦${p.price}</span>
+      </div>
+    `).join('');
+    suggestionsBox.classList.add('open');
+  });
+
+  function selectSuggestion(name) {
+    searchInput.value = name;
+    suggestionsBox.classList.remove('open');
+    doSearch();
+  }
+
+  function doSearch() {
+    const q = searchInput.value.toLowerCase().trim();
+    suggestionsBox.classList.remove('open');
+    if (!q) { renderProducts(allProducts); return; }
+    const results = allProducts.filter(p =>
+      p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q)
+    );
+    renderProducts(results);
+    document.getElementById('productsGrid').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('.search-wrapper')) suggestionsBox.classList.remove('open');
+  });
+
+  searchInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') doSearch(); });
+
+  // ---- CART ----
+  function addToCart(name, price) {
+    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+    let existing = cart.find(i => i.name === name);
+    if (existing) { existing.qty++; } else { cart.push({ name, price, qty: 1 }); }
+    localStorage.setItem('cart', JSON.stringify(cart));
+    showToast(name + ' added to cart!');
+  }
+
+  function showToast(msg) {
+    let t = document.createElement('div');
+    t.textContent = msg;
+    Object.assign(t.style, {
+      position:'fixed', bottom:'24px', left:'50%', transform:'translateX(-50%)',
+      background:'#111', color:'#fff', padding:'12px 24px', borderRadius:'30px',
+      fontSize:'14px', zIndex:'9999', boxShadow:'0 4px 20px rgba(0,0,0,0.3)', transition:'opacity 0.4s'
+    });
+    document.body.appendChild(t);
+    setTimeout(() => { t.style.opacity = '0'; setTimeout(() => t.remove(), 400); }, 2200);
+  }
+
+  // ---- MODAL ----
+  let currentModalName = '', currentModalPrice = 0;
+
+  function openModal(name, img, price, desc) {
+    currentModalName = name;
+    currentModalPrice = parseInt(price.replace(/[^\d]/g, ''));
+    document.getElementById('modalImg').src = img;
+    document.getElementById('modalName').textContent = name;
+    document.getElementById('modalPrice').textContent = price;
+    document.getElementById('modalDesc').textContent = desc || '';
+    document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('selected'));
+    document.querySelectorAll('.color-swatch').forEach(b => b.classList.remove('selected'));
+    document.getElementById('productModal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal() {
+    document.getElementById('productModal').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  document.getElementById('productModal').addEventListener('click', function(e) {
+    if (e.target === this) closeModal();
+  });
+
+  function selectSize(btn) {
+    document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+  }
+
+  function selectColor(el) {
+    document.querySelectorAll('.color-swatch').forEach(b => b.classList.remove('selected'));
+    el.classList.add('selected');
+  }
+
+  function addFromModal() {
+    addToCart(currentModalName, currentModalPrice);
+    closeModal();
+  }
+
+  // ---- HAMBURGER ----
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('open');
+    mobileMenu.classList.toggle('open');
+  });
+
+  // ---- SCROLL REVEAL ----
+  function observeReveals() {
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.reveal:not(.visible)').forEach(r => observer.observe(r));
+  }
+
+  // ---- INIT ----
+  renderCollections();
+  renderProducts(allProducts);
+  observeReveals();
+</script>
+
+</body>
+</html>

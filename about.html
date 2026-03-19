@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Crest</title>
+<link rel="stylesheet" href="ecommerce.css">
+<style>
+  /* Fix feature card text overflow */
+  .feature { word-wrap: break-word; overflow-wrap: break-word; }
+  .feature h3 { font-size: clamp(14px, 2vw, 17px); }
+  .feature p { font-size: clamp(12px, 1.4vw, 14px); }
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <img src="crest-logo.jpeg" alt="Crest Logo" class="nav-logo">
+    <div class="nav-links">
+      <a href="home.html">Home</a>
+      <a href="shop.html">Shop</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="cart.html" class="cart-link">🛒 Cart</a>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="home.html">Home</a>
+    <a href="shop.html">Shop</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+    <a href="cart.html">🛒 Cart</a>
+  </div>
+</header>
+
+<section class="about-hero">
+  <h1>About Crest</h1>
+  <p>Luxury fashion defined by craftsmanship, identity, and timeless style.</p>
+</section>
+
+<section class="about-section container reveal">
+  <div class="about-text">
+    <h2>Our Philosophy</h2>
+    <p>CREST is a luxury clothing brand created for individuals who move with certainty and confidence. Our philosophy is simple — true style does not need to be loud. It speaks through quality, detail, and presence.</p>
+    <p>Our collections are released intentionally and produced in limited quantities, ensuring every piece remains distinctive and exclusive.</p>
+  </div>
+  <div class="about-image">
+    <img src="about.htm.jpeg" alt="Crest fashion">
+  </div>
+</section>
+
+<section class="about-section container reverse reveal">
+  <div class="about-image">
+    <img src="two-piece.jpeg" alt="Luxury fabrics">
+  </div>
+  <div class="about-text">
+    <h2>Crafted With Purpose</h2>
+    <p>Every CREST piece is crafted using carefully selected premium fabrics chosen for comfort, elegance, and durability.</p>
+    <p>Our designs combine timeless aesthetics with modern influences, resulting in garments that remain stylish season after season.</p>
+  </div>
+</section>
+
+<section class="features reveal">
+  <h2>Why Choose Crest</h2>
+  <div class="features-grid">
+    <div class="feature">
+      <h3>Luxury Fabrics</h3>
+      <p>We select only the finest materials to ensure comfort and refined elegance.</p>
+    </div>
+    <div class="feature">
+      <h3>Timeless Elegance</h3>
+      <p>Our designs blend classic style with modern fashion.</p>
+    </div>
+    <div class="feature">
+      <h3>Exceptional Craftsmanship</h3>
+      <p>Every piece is made with meticulous attention to detail.</p>
+    </div>
+  </div>
+</section>
+
+<section class="trust container reveal">
+  <h2>Our Commitment</h2>
+  <p>At CREST, we prioritize quality, authenticity, and customer trust. From secure payments to verified product quality, we ensure every shopping experience reflects the excellence our brand represents.</p>
+</section>
+
+<section class="link-to-contact">
+  <p>For more info, feel free to <a href="contact.html">contact us</a>.</p>
+  <br>
+  <p>Frequently Asked Questions, <a href="contact.html#faq">see more...</a></p>
+</section>
+
+<footer>
+  <p>© 2026 CREST. All rights reserved.</p>
+</footer>
+
+<script>
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('open');
+    mobileMenu.classList.toggle('open');
+  });
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(r => observer.observe(r));
+</script>
+</body>
+</html>

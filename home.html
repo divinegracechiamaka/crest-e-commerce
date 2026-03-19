@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="stylesheet" href="ecommerce.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crest Homepage</title>
+</head>
+<body>
+
+<header>
+  <nav>
+    <img src="crest-logo.jpeg" alt="Crest Logo" class="nav-logo">
+    <div class="nav-links">
+      <a href="home.html">Home</a>
+      <a href="shop.html">Shop</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="cart.html" class="cart-link">🛒 Cart</a>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="home.html">Home</a>
+    <a href="shop.html">Shop</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+    <a href="cart.html">🛒 Cart</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <h1>Elevate Your <span>Everyday</span> Style</h1>
+    <p>Premium fashion for those who move with certainty and confidence.</p>
+    <a href="shop.html" class="shop-now">Shop Now</a>
+  </div>
+</section>
+
+<section class="clothing-collections section reveal">
+  <h2>Clothing Collections</h2>
+  <div class="products">
+    <div class="product" onclick="openModal('CREST Beautiful Mistakes Tee','beautiful-mistakes2.jpeg','₦100','A bold statement piece from the Beautiful Mistakes collection. Premium knit fabric, relaxed fit.')">
+      <img src="beautiful-mistakes2.jpeg" alt="Beautiful Mistakes Tee">
+      <div class="product-info">
+        <h3>CREST Beautiful Mistakes Tee</h3>
+        <p class="price">₦100</p>
+        <button onclick="event.stopPropagation(); addToCart('CREST Beautiful Mistakes Tee', 100)">Add to Cart</button>
+      </div>
+    </div>
+    <div class="product" onclick="openModal('The Hero CREST Polo','the-hero-polo.jpeg','₦59','Confidence in every thread. The Hero Polo is built for the bold.')">
+      <img src="the-hero-polo.jpeg" alt="Hero Polo">
+      <div class="product-info">
+        <h3>The Hero CREST Polo</h3>
+        <p class="price">₦59</p>
+        <button onclick="event.stopPropagation(); addToCart('The Hero CREST Polo', 59)">Add to Cart</button>
+      </div>
+    </div>
+    <div class="product" onclick="openModal('CREST X HAMBA Brothers Keeper','my-brothers-keeper.jpeg','₦100','A collaboration born from brotherhood. Limited edition sleeveless.')">
+      <img src="my-brother's-keeper.jpeg" alt="Brother's Keeper">
+      <div class="product-info">
+        <h3>CREST X HAMBA Brother's Keeper</h3>
+        <p class="price">₦100</p>
+        <button onclick="event.stopPropagation(); addToCart('CREST X HAMBA Brothers Keeper', 100)">Add to Cart</button>
+      </div>
+    </div>
+    <div class="product" onclick="openModal('CREST Never Ending Tee','never-ending-tee01.jpeg','₦49','The style that never ends. Classic cut, premium feel.')">
+      <img src="never-ending-tee01.jpeg" alt="Never Ending Tee">
+      <div class="product-info">
+        <h3>CREST Never Ending Tee</h3>
+        <p class="price">₦49</p>
+        <button onclick="event.stopPropagation(); addToCart('CREST Never Ending Tee', 49)">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section reveal">
+  <h2>Featured Items</h2>
+  <div class="products">
+    <div class="product" onclick="openModal('CREST Tank Top','crest-tank-top.jpeg','₦29','Minimal and clean. Perfect for warm days and layered looks.')">
+      <img src="crest-tank-top.jpeg" alt="Tank Top">
+      <div class="product-info">
+        <h3>CREST Tank Top</h3>
+        <p class="price">₦29</p>
+        <button onclick="event.stopPropagation(); addToCart('CREST Tank Top', 29)">Add to Cart</button>
+      </div>
+    </div>
+    <div class="product" onclick="openModal('CREST Hoodie','hoodie.jpeg','₦59','Heavyweight comfort with the CREST signature finish.')">
+      <img src="hoodie.jpeg" alt="Hoodie">
+      <div class="product-info">
+        <h3>CREST Hoodie</h3>
+        <p class="price">₦59</p>
+        <button onclick="event.stopPropagation(); addToCart('CREST Hoodie', 59)">Add to Cart</button>
+      </div>
+    </div>
+    <div class="product" onclick="openModal('CREST Studio Zip Up Jacket','zip-up-jacket.jpeg','₦35','Layer up in style. The Studio Zip Up is built for versatility.')">
+      <img src="zip-up-jacket.jpeg" alt="Zip Up Jacket">
+      <div class="product-info">
+        <h3>CREST Studio Zip Up Jacket</h3>
+        <p class="price">₦35</p>
+        <button onclick="event.stopPropagation(); addToCart('CREST Studio Zip Up Jacket', 35)">Add to Cart</button>
+      </div>
+    </div>
+    <div class="product" onclick="openModal('CREST Shorts','shorts.jpeg','₦49','Premium shorts for every occasion.')">
+      <img src="shorts.jpeg" alt="Shorts">
+      <div class="product-info">
+        <h3>CREST Shorts</h3>
+        <p class="price">₦49</p>
+        <button onclick="event.stopPropagation(); addToCart('CREST Shorts', 49)">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section reveal">
+  <h2>Exclusive Drops</h2>
+  <div class="products">
+    <div class="product" onclick="openModal('CREST Ankara Collection','ankara.jpeg','₦80','African heritage meets modern luxury.')">
+      <img src="ankara.jpeg" alt="Ankara">
+      <div class="product-info">
+        <h3>CREST Ankara Collection</h3>
+        <p class="price">₦80</p>
+        <button onclick="event.stopPropagation(); addToCart('CREST Ankara Collection', 80)">Add to Cart</button>
+      </div>
+    </div>
+    <div class="product" onclick="openModal('CREST Couture Piece','couture.jpeg','₦120','Exclusive couture. Limited quantity.')">
+      <img src="couture.jpeg" alt="Couture">
+      <div class="product-info">
+        <h3>CREST Couture Piece</h3>
+        <p class="price">₦120</p>
+        <button onclick="event.stopPropagation(); addToCart('CREST Couture Piece', 120)">Add to Cart</button>
+      </div>
+    </div>
+    <div class="product" onclick="openModal('CREST Closet Pick','crest-closet.jpeg','₦75','A curated CREST closet essential.')">
+      <img src="crest-closet.jpeg" alt="Crest Closet">
+      <div class="product-info">
+        <h3>CREST Closet Pick</h3>
+        <p class="price">₦75</p>
+        <button onclick="event.stopPropagation(); addToCart('CREST Closet Pick', 75)">Add to Cart</button>
+      </div>
+    </div>
+    <div class="product" onclick="openModal('CREST Jersey','jersey.jpeg','₦65','Sport meets street in the CREST Jersey.')">
+      <img src="jersey.jpeg" alt="Jersey">
+      <div class="product-info">
+        <h3>CREST Jersey</h3>
+        <p class="price">₦65</p>
+        <button onclick="event.stopPropagation(); addToCart('CREST Jersey', 65)">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 CREST. All rights reserved.</p>
+</footer>
+
+<!-- PRODUCT MODAL -->
+<div class="product-modal-overlay" id="productModal">
+  <div class="product-modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-images">
+      <img class="modal-main-img" id="modalImg" src="" alt="">
+    </div>
+    <div class="modal-details">
+      <h2 id="modalName"></h2>
+      <div class="modal-price" id="modalPrice"></div>
+      <p class="modal-desc" id="modalDesc"></p>
+      <div class="modal-label">Select Size</div>
+      <div class="size-options">
+        <button class="size-btn" onclick="selectSize(this)">M</button>
+        <button class="size-btn" onclick="selectSize(this)">L</button>
+        <button class="size-btn" onclick="selectSize(this)">XL</button>
+        <button class="size-btn" onclick="selectSize(this)">XXL</button>
+      </div>
+      <div class="modal-label">Select Color</div>
+      <div class="color-options">
+        <div class="color-swatch" style="background:#111;" onclick="selectColor(this)" title="Black"></div>
+        <div class="color-swatch" style="background:#fff;border:2px solid #ccc;" onclick="selectColor(this)" title="White"></div>
+        <div class="color-swatch" style="background:rgb(228,190,22);" onclick="selectColor(this)" title="Gold"></div>
+        <div class="color-swatch" style="background:#555;" onclick="selectColor(this)" title="Gray"></div>
+        <div class="color-swatch" style="background:#8B4513;" onclick="selectColor(this)" title="Brown"></div>
+      </div>
+      <button class="modal-add-btn" onclick="addFromModal()">Add to Cart</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Hamburger
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('open');
+    mobileMenu.classList.toggle('open');
+  });
+
+  // Scroll reveal
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(r => observer.observe(r));
+
+  // Toast notification
+  function showToast(msg) {
+    let t = document.createElement('div');
+    t.textContent = msg;
+    Object.assign(t.style, {
+      position:'fixed', bottom:'24px', left:'50%', transform:'translateX(-50%)',
+      background:'#111', color:'#fff', padding:'12px 24px', borderRadius:'30px',
+      fontSize:'14px', zIndex:'9999', boxShadow:'0 4px 20px rgba(0,0,0,0.3)', opacity:'1', transition:'opacity 0.4s'
+    });
+    document.body.appendChild(t);
+    setTimeout(() => { t.style.opacity = '0'; setTimeout(() => t.remove(), 400); }, 2200);
+  }
+
+  // Add to cart
+  function addToCart(name, price) {
+    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+    let existing = cart.find(i => i.name === name);
+    if (existing) { existing.qty++; } else { cart.push({ name, price, qty: 1 }); }
+    localStorage.setItem('cart', JSON.stringify(cart));
+    showToast(name + ' added to cart!');
+  }
+
+  // Modal
+  let currentModalName = '', currentModalPrice = 0;
+
+  function openModal(name, img, price, desc) {
+    currentModalName = name;
+    currentModalPrice = parseInt(price.replace(/[^\d]/g, ''));
+    document.getElementById('modalImg').src = img;
+    document.getElementById('modalName').textContent = name;
+    document.getElementById('modalPrice').textContent = price;
+    document.getElementById('modalDesc').textContent = desc || '';
+    document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('selected'));
+    document.querySelectorAll('.color-swatch').forEach(b => b.classList.remove('selected'));
+    document.getElementById('productModal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal() {
+    document.getElementById('productModal').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  document.getElementById('productModal').addEventListener('click', function(e) {
+    if (e.target === this) closeModal();
+  });
+
+  function selectSize(btn) {
+    document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+  }
+
+  function selectColor(el) {
+    document.querySelectorAll('.color-swatch').forEach(b => b.classList.remove('selected'));
+    el.classList.add('selected');
+  }
+
+  function addFromModal() {
+    addToCart(currentModalName, currentModalPrice);
+    closeModal();
+  }
+</script>
+
+</body>
+</html>

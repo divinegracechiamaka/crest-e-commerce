@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crest Checkout</title>
+<link rel="stylesheet" href="ecommerce.css">
+
+<!-- PAYSTACK -->
+<script src="https://js.paystack.co/v1/inline.js"></script>
+<script src="checkout.js" defer></script>
+</head>
+
+<body>
+
+<div class="checkout">
+
+<h2>Checkout</h2>
+
+<div class="steps">
+  <span class="active">1</span>
+  <span>2</span>
+  <span>3</span>
+</div>
+
+<form id="form">
+
+<!-- STEP 1 -->
+<div class="step active">
+  <h3>Shipping</h3>
+
+  <input type="text" id="firstName" placeholder="First Name" required>
+  <input type="text" id="lastName" placeholder="Last Name" required>
+  <input type="text" id="address" placeholder="Address" required>
+  <input type="tel" id="phone" placeholder="Phone" required>
+  <button type="button" onclick="next()">Next</button>
+</div>
+
+<!-- STEP 2 -->
+<div class="step">
+  <h3>Payment Info</h3>
+
+  <input type="email" id="email" placeholder="Email" required>
+
+  <button type="button" onclick="prev()">Back</button>
+  <button type="button" onclick="next()">Next</button>
+</div>
+
+<!-- STEP 3 -->
+<div class="step">
+  <h3>Review</h3>
+
+  <p>Click below to pay securely</p>
+
+  <button type="button" onclick="prev()">Back</button>
+  <button type="button" onclick="payNow()">Pay with Paystack</button>
+</div>
+
+</form>
+
+</div>
+
+</body>
+</html>

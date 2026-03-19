@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crest | Cart</title>
+<link rel="stylesheet" href="ecommerce.css">
+</head>
+<body>
+<header>
+  <nav>
+    <img src="crest-logo.jpeg" alt="Crest Logo" class="nav-logo">
+    <div class="nav-links">
+      <a href="home.html">Home</a>
+      <a href="shop.html">Shop</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="cart.html" class="cart-link">🛒 Cart</a>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="home.html">Home</a>
+    <a href="shop.html">Shop</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+    <a href="cart.html">🛒 Cart</a>
+  </div>
+</header>
+
+<section class="heading-cart-page">
+  <h1>CREST</h1>
+</section>
+
+<section class="cart">
+  <h2>Your Cart</h2>
+  <div id="cart-items"></div>
+  <div class="summary">
+    <h3>Total: <span id="total">$0</span></h3>
+    <button onclick="goCheckout()">Checkout</button>
+  </div>
+</section>
+
+<script>
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('open');
+    mobileMenu.classList.toggle('open');
+  });
+</script>
+<script src="cart.js"></script>
+</body>
+</html>

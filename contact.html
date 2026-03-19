@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crest | Contact</title>
+<link rel="stylesheet" href="ecommerce.css">
+</head>
+<body>
+
+<header>
+  <nav>
+    <img src="crest-logo.jpeg" alt="Crest Logo" class="nav-logo">
+    <div class="nav-links">
+      <a href="home.html">Home</a>
+      <a href="shop.html">Shop</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="cart.html" class="cart-link">🛒 Cart</a>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="home.html">Home</a>
+    <a href="shop.html">Shop</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+    <a href="cart.html">🛒 Cart</a>
+  </div>
+</header>
+
+<section class="contact-hero">
+  <h1>Get In Touch</h1>
+  <p>We'd love to hear from you. Reach out any time.</p>
+  <a href="#faq" class="faq-link">View FAQ ↓</a>
+</section>
+
+<div class="contact-container">
+  <div class="contact-form">
+    <h2>Send Us a Message</h2>
+    <input type="text" placeholder="Your Name">
+    <input type="email" placeholder="Your Email">
+    <input type="text" placeholder="Subject">
+    <textarea rows="5" placeholder="Your message..." style="resize:vertical;"></textarea>
+    <button type="button" onclick="submitForm()">Send Message</button>
+  </div>
+
+  <div class="contact-info">
+    <h2>Contact Info</h2>
+
+    <!-- WhatsApp -->
+    <div class="contact-info-item">
+      <svg class="social-icon-img" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="24" cy="24" r="24" fill="#25D366"/>
+        <path d="M34.6 13.4A14.9 14.9 0 0 0 24 9C16.3 9 10 15.3 10 23c0 2.5.7 4.9 1.9 7L10 39l9.3-1.9c2 1.1 4.3 1.7 6.7 1.7 7.7 0 14-6.3 14-14 0-3.7-1.5-7.3-4-9.9h-.4zm-10.6 21.5c-2.1 0-4.2-.6-6-1.6l-.4-.3-4.4.9.9-4.3-.3-.4a11.8 11.8 0 0 1-1.8-6.3c0-6.6 5.4-12 12-12 3.2 0 6.2 1.2 8.5 3.5a12 12 0 0 1 3.5 8.5c0 6.6-5.4 12-12 12zm6.6-9c-.4-.2-2.1-1-2.4-1.1-.3-.1-.5-.2-.8.2l-1 1.3c-.2.2-.4.3-.7.1-2-.9-3.3-1.7-4.7-3.8-.3-.6.3-.5.9-1.8.1-.2 0-.4-.1-.6l-1.1-2.5c-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-.9.5-.3.4-1.3 1.3-1.3 3.1s1.4 3.6 1.5 3.8c.2.3 2.7 4.1 6.5 5.7 2.4 1 3.4 1.1 4.6.9.7-.1 2.1-.9 2.4-1.7.3-.8.3-1.5.2-1.7-.1-.2-.3-.3-.6-.5z" fill="white"/>
+      </svg>
+      <span>08143915863</span>
+    </div>
+
+    <!-- Instagram -->
+    <div class="contact-info-item">
+      <svg class="social-icon-img" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+        <radialGradient id="ig" cx="19.38" cy="42.035" r="44.899" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="#fd5"/><stop offset=".328" stop-color="#ff543f"/>
+          <stop offset=".348" stop-color="#fc5245"/><stop offset=".504" stop-color="#e64771"/>
+          <stop offset=".643" stop-color="#d53e91"/><stop offset=".761" stop-color="#cc39a4"/><stop offset=".841" stop-color="#c837ab"/>
+        </radialGradient>
+        <path fill="url(#ig)" d="M34.017 41.99l-20 .019c-4.4.004-8.003-3.592-8.008-7.992l-.019-20c-.004-4.4 3.592-8.003 7.992-8.008l20-.019c4.4-.004 8.003 3.592 8.008 7.992l.019 20c.005 4.401-3.592 8.004-7.992 8.008z"/>
+        <radialGradient id="ig2" cx="11.786" cy="5.54" r="29.813" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="#4168c9"/><stop offset=".999" stop-color="#4168c9" stop-opacity="0"/>
+        </radialGradient>
+        <path fill="url(#ig2)" d="M34.017 41.99l-20 .019c-4.4.004-8.003-3.592-8.008-7.992l-.019-20c-.004-4.4 3.592-8.003 7.992-8.008l20-.019c4.4-.004 8.003 3.592 8.008 7.992l.019 20c.005 4.401-3.592 8.004-7.992 8.008z"/>
+        <path fill="#fff" d="M24 31c-3.859 0-7-3.14-7-7s3.141-7 7-7 7 3.14 7 7-3.141 7-7 7zm0-12c-2.757 0-5 2.243-5 5s2.243 5 5 5 5-2.243 5-5-2.243-5-5-5zm6.5-3.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zM29 13H19c-3.309 0-6 2.691-6 6v10c0 3.309 2.691 6 6 6h10c3.309 0 6-2.691 6-6V19c0-3.309-2.691-6-6-6zm4 16c0 2.206-1.794 4-4 4H19c-2.206 0-4-1.794-4-4V19c0-2.206 1.794-4 4-4h10c2.206 0 4 1.794 4 4v10z"/>
+      </svg>
+      <span>@crest_management</span>
+    </div>
+
+  </div>
+</div>
+
+<!-- FAQ -->
+<section class="faq-section" id="faq">
+  <h2>Frequently Asked Questions</h2>
+  <p class="faq-intro">Experience Timeless Style with Crest.<br>Find clear, concise answers to your questions for a seamless luxury shopping experience.</p>
+
+  <div class="faq-item">
+    <h3>How long does delivery take?</h3>
+    <p>Standard delivery takes 3–5 business days within Nigeria. Express options are available at checkout.</p>
+  </div>
+  <div class="faq-item">
+    <h3>What sizes are available?</h3>
+    <p>All CREST pieces are available in M, L, XL, and XXL. Size guides are available on each product page.</p>
+  </div>
+  <div class="faq-item">
+    <h3>Can I return or exchange an item?</h3>
+    <p>Yes. Returns are accepted within 14 days of delivery provided items are unworn and in original condition.</p>
+  </div>
+  <div class="faq-item">
+    <h3>Are your products limited edition?</h3>
+    <p>Many CREST collections are produced in limited quantities. Once sold out, they may not be restocked.</p>
+  </div>
+  <div class="faq-item">
+    <h3>How do I track my order?</h3>
+    <p>After placing your order you'll receive a tracking number via email within 24 hours.</p>
+  </div>
+  <div class="faq-item">
+    <h3>What makes Crest's apparel stand out?</h3>
+    <p>Our collections feature exclusive designs crafted from premium fabrics, ensuring unmatched quality and timeless style.</p>
+  </div>
+  <div class="faq-item">
+    <h3>Do you offer international shipping?</h3>
+    <p>Yes, we ship worldwide with reliable carriers to deliver your luxury items safely.</p>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 CREST. All rights reserved.</p>
+</footer>
+
+<script>
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('open');
+    mobileMenu.classList.toggle('open');
+  });
+
+  document.querySelectorAll('.faq-item h3').forEach(h => {
+    h.addEventListener('click', () => {
+      const item = h.parentElement;
+      item.classList.toggle('open');
+    });
+  });
+
+  function submitForm() {
+    alert("Thank you! Your message has been sent. We'll get back to you shortly.");
+  }
+</script>
+
+</body>
+</html>
